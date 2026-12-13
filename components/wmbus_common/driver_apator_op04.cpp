@@ -20,7 +20,7 @@ namespace
             return std::shared_ptr<Meter>(new Driver(mi, di));
         });
     });
-    Driver::Driver(MeterInfo &mi, DriverInfo &di)
+    [[maybe_unused]] Driver::Driver(MeterInfo &mi, DriverInfo &di)
         : MeterCommonImplementation(mi, di)
     {
         addOptionalLibraryFields("meter_datetime");
@@ -53,3 +53,5 @@ namespace
         }
     }
 }
+
+KEEP_DRIVER(apator_op04);
